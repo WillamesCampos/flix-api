@@ -44,7 +44,7 @@ class TestGenreBulkCreateSerializer:
         self.serializer = GenreBulkCreateSerializer
 
     def test_bulk_create_serializer_valid_data(self):
-        """Testa serializer com dados válidos"""
+        """Serializer with valid data."""
         data = {'genres': ['Action', 'Comedy', 'Drama']}
         serializer = self.serializer(data=data)
         assert serializer.is_valid()

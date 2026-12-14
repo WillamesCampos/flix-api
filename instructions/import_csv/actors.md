@@ -1,37 +1,34 @@
-# Formato do CSV para Importação de Atores
+# Actor CSV import format
 
-## Estrutura do Arquivo CSV
+## File structure
 
-O arquivo CSV deve ter as seguintes colunas no cabeçalho:
+The CSV header must contain these columns:
 
 ```csv
 name,birthday,nationality
 ```
 
-## Descrição das Colunas
+## Columns
 
-### 1. `name` (OBRIGATÓRIO)
-- **Tipo**: String
-- **Descrição**: Nome completo do ator
-- **Tamanho máximo**: 200 caracteres
-- **Exemplo**: `"Leonardo DiCaprio"`
+### 1. `name` (required)
+- **Type:** string
+- **Description:** the actor's full name
+- **Max length:** 200 characters
+- **Example:** `"Leonardo DiCaprio"`
 
-### 2. `birthday` (OBRIGATÓRIO)
-- **Tipo**: Data no formato `YYYY-MM-DD`
-- **Descrição**: Data de nascimento do ator
-- **Formato**: `YYYY-MM-DD` (ex: `1974-11-11`)
-- **Exemplo**: `1974-11-11`, `1929-10-16`
+### 2. `birthday` (required)
+- **Type:** date in `YYYY-MM-DD` format
+- **Description:** the actor's date of birth
+- **Example:** `1974-11-11`, `1929-10-16`
 
-### 3. `nationality` (OBRIGATÓRIO)
-- **Tipo**: String (código de nacionalidade)
-- **Descrição**: Nacionalidade do ator
-- **Valores aceitos**:
-  - `USA` - United States of America
-  - `BRA` - Brazil
-- **Exemplo**: `USA`, `BRA`
-- **Importante**: O valor deve corresponder exatamente às opções disponíveis (maiúsculas)
+### 3. `nationality` (required)
+- **Type:** string (nationality code)
+- **Accepted values:**
+  - `USA`: United States of America
+  - `BRA`: Brazil
+- **Important:** the value must match one of the options exactly (uppercase)
 
-## Exemplo Completo de CSV
+## Full example
 
 ```csv
 name,birthday,nationality
@@ -47,45 +44,24 @@ Morgan Freeman,1937-06-01,USA
 Samuel L. Jackson,1948-12-21,USA
 ```
 
-## Comando para Importar
+## Import command
 
 ```bash
-# Localmente
-python manage.py import_actors arquivo.csv
+# Locally
+python manage.py import_actors file.csv
 
-# Com Docker
-docker compose exec flix_web python manage.py import_actors arquivo.csv
+# With Docker
+docker compose exec flix_web python manage.py import_actors file.csv
 ```
 
-## Validações Aplicadas
+## Validation rules
 
-1. **Nome**: Obrigatório, não pode estar vazio
-2. **Data de nascimento**:
-   - Formato obrigatório: `YYYY-MM-DD`
-   - Deve ser uma data válida
-3. **Nacionalidade**:
-   - Obrigatória
-   - Deve ser exatamente `USA` ou `BRA` (maiúsculas)
+1. **Name:** required, cannot be empty
+2. **Birthday:** required `YYYY-MM-DD` format and a valid date
+3. **Nationality:** required, exactly `USA` or `BRA` (uppercase)
 
-## Observações Importantes
+## Notes
 
-- O arquivo deve estar codificado em **UTF-8**
-- A primeira linha deve conter os cabeçalhos: `name,birthday,nationality`
-- A data deve estar no formato `YYYY-MM-DD` (ano-mês-dia)
-- A nacionalidade deve ser exatamente `USA` ou `BRA` (maiúsculas)
-- Use aspas duplas (`"`) se o nome contiver vírgulas
-
-## Exemplo de Uso
-
-```bash
-# Criar arquivo CSV
-cat > actors.csv << EOF
-name,birthday,nationality
-Leonardo DiCaprio,1974-11-11,USA
-Fernanda Montenegro,1929-10-16,BRA
-Tom Hanks,1956-07-09,USA
-EOF
-
-# Importar
-python manage.py import_actors actors.csv
-```
+- The file must be **UTF-8** encoded.
+- The first line must be the header: `name,birthday,nationality`.
+- Wrap names that contain commas in double quotes (`"`).

@@ -5,13 +5,13 @@ from django.conf import settings
 
 os.environ.setdefault('DJANGO_SETTINGS_MODULE', 'app.settings')
 
-# nome igual ao nome do project root
+# same name as the project root
 app = Celery('app')
 
-# carrega config do Django que começam com CELERY_
+# load Django settings prefixed with CELERY_
 app.config_from_object('django.conf:settings', namespace='CELERY')
 
-# encontra tasks em todos apps registrados
+# discover tasks in every installed app
 app.autodiscover_tasks(lambda: settings.INSTALLED_APPS)
 
 

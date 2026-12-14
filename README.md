@@ -4,8 +4,6 @@
 
 # 🎬 Flix API
 
-> **🇧🇷 Portuguese Version Available**: [README_ptBR.md](README_ptBR.md)
-
 RESTful API built with Django and Django REST Framework for managing movies, actors, genres, and reviews. The project was developed following Django best practices, with modular architecture, comprehensive tests, and CI/CD configured.
 
 ## 📋 Table of Contents

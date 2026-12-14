@@ -1,119 +1,88 @@
-# Formato do CSV para Importação de Filmes
+# Movie CSV import format
 
-## Estrutura do Arquivo CSV
+## File structure
 
-O arquivo CSV deve ter as seguintes colunas no cabeçalho:
+The CSV header must contain these columns:
 
 ```csv
 title,genre,release_date,actors,resume
 ```
 
-## Descrição das Colunas
+## Columns
 
-### 1. `title` (OBRIGATÓRIO)
-- **Tipo**: String
-- **Descrição**: Título do filme
-- **Tamanho máximo**: 500 caracteres
-- **Exemplo**: `"O Poderoso Chefão"`
+### 1. `title` (required)
+- **Type:** string
+- **Max length:** 500 characters
+- **Example:** `"The Godfather"`
 
-### 2. `genre` (OBRIGATÓRIO)
-- **Tipo**: String (nome do gênero)
-- **Descrição**: Nome do gênero do filme. O gênero **deve existir** no banco de dados antes da importação
-- **Exemplo**: `"Drama"`, `"Ação"`, `"Comédia"`, `"Crime"`, `"Ficção Científica"`
-- **Importante**: O gênero será buscado pelo nome exato. Se não existir, o filme será ignorado.
+### 2. `genre` (required)
+- **Type:** string (genre name)
+- **Description:** the movie's genre. The genre **must already exist** in the database.
+- **Example:** `"Drama"`, `"Action"`, `"Comedy"`, `"Crime"`, `"Science Fiction"`
+- **Important:** genres are matched by exact name. If the genre does not exist, the movie is skipped.
 
-### 3. `release_date` (OPCIONAL)
-- **Tipo**: Data no formato `YYYY-MM-DD`
-- **Descrição**: Data de lançamento do filme
-- **Formato**: `YYYY-MM-DD` (ex: `1972-03-24`)
-- **Validação**: Ano deve ser >= 1900
-- **Exemplo**: `1972-03-24`, `2023-12-15`
-- **Pode ser deixado vazio**: Sim
+### 3. `release_date` (optional)
+- **Type:** date in `YYYY-MM-DD` format
+- **Validation:** year must be >= 1900
+- **Example:** `1972-03-24`
+- **May be empty:** yes
 
-### 4. `actors` (OPCIONAL)
-- **Tipo**: String (nomes separados por vírgula)
-- **Descrição**: Lista de nomes dos atores separados por vírgula
-- **Formato**: `"Nome1, Nome2, Nome3"`
-- **Importante**: Os atores **devem existir** no banco de dados antes da importação. Atores não encontrados serão ignorados (mas o filme será criado)
-- **Exemplo**: `"Marlon Brando, Al Pacino, James Caan"`
-- **Pode ser deixado vazio**: Sim
+### 4. `actors` (optional)
+- **Type:** string (comma-separated names)
+- **Format:** `"Name1, Name2, Name3"`
+- **Important:** actors **must already exist** in the database. Unknown actors are ignored, but the movie is still created.
+- **Example:** `"Marlon Brando, Al Pacino, James Caan"`
+- **May be empty:** yes
 
-### 5. `resume` (OPCIONAL)
-- **Tipo**: String (texto)
-- **Descrição**: Sinopse/resumo do filme
-- **Tamanho máximo**: 500 caracteres
-- **Exemplo**: `"A história da família Corleone, uma das mais poderosas famílias do crime organizado."`
-- **Pode ser deixado vazio**: Sim
+### 5. `resume` (optional)
+- **Type:** string (synopsis)
+- **Max length:** 500 characters
+- **May be empty:** yes
 
-## Exemplo Completo de CSV
+## Full example
 
 ```csv
 title,genre,release_date,actors,resume
-O Poderoso Chefão,Crime,1972-03-24,"Marlon Brando, Al Pacino, James Caan","A história da família Corleone, uma das mais poderosas famílias do crime organizado."
-Pulp Fiction,Crime,1994-10-14,"John Travolta, Samuel L. Jackson, Uma Thurman","A vida de dois assassinos, um boxeador e outros personagens se entrelaça em Los Angeles."
-Matrix,Ficção Científica,1999-03-31,"Keanu Reeves, Laurence Fishburne, Carrie-Anne Moss","Um programador descobre que a realidade é uma simulação."
-Cidade de Deus,Crime,2002-08-30,"Alexandre Rodrigues, Leandro Firmino, Phellipe Haagensen","A história de dois jovens que crescem na favela da Cidade de Deus no Rio de Janeiro."
-Tropa de Elite,Ação,2007-10-05,"Wagner Moura, Caio Junqueira, André Ramiro","A rotina de um capitão da BOPE durante a preparação para a Copa do Mundo."
+The Godfather,Crime,1972-03-24,"Marlon Brando, Al Pacino, James Caan","The story of the Corleone family, one of the most powerful organized crime families."
+Pulp Fiction,Crime,1994-10-14,"John Travolta, Samuel L. Jackson, Uma Thurman","The lives of two hitmen, a boxer and others intertwine in Los Angeles."
+The Matrix,Science Fiction,1999-03-31,"Keanu Reeves, Laurence Fishburne, Carrie-Anne Moss","A programmer discovers that reality is a simulation."
 ```
 
-## Exemplo com Campos Opcionais Vazios
+## Example with empty optional fields
 
 ```csv
 title,genre,release_date,actors,resume
-Filme Sem Data,Drama,,,
-Filme Sem Atores,Ação,2020-01-01,,
-Filme Completo,Comédia,2015-06-15,"Will Smith, Martin Lawrence","Dois policiais se infiltram em uma escola."
+Movie Without Date,Drama,,,
+Movie Without Actors,Action,2020-01-01,,
+Complete Movie,Comedy,2015-06-15,"Will Smith, Martin Lawrence","Two cops go undercover at a school."
 ```
 
-## Comando para Importar
+## Import command
 
 ```bash
-# Localmente
-python manage.py import_movies arquivo.csv
+# Locally
+python manage.py import_movies file.csv
 
-# Com Docker
-docker compose exec flix_web python manage.py import_movies arquivo.csv
+# With Docker
+docker compose exec flix_web python manage.py import_movies file.csv
 ```
 
-## Validações Aplicadas
+## Validation rules
 
-1. **Título**: Obrigatório, não pode estar vazio
-2. **Gênero**:
-   - Obrigatório
-   - Deve existir no banco de dados (busca pelo nome exato)
-3. **Data de lançamento**:
-   - Formato: `YYYY-MM-DD`
-   - Ano mínimo: 1900
-4. **Resumo**: Máximo de 500 caracteres
-5. **Atores**: Devem existir no banco de dados (nomes exatos). Atores não encontrados são ignorados, mas o filme é criado.
+1. **Title:** required, cannot be empty
+2. **Genre:** required and must exist (exact name match)
+3. **Release date:** `YYYY-MM-DD`, minimum year 1900
+4. **Resume:** at most 500 characters
+5. **Actors:** must exist (exact names). Unknown actors are ignored, but the movie is created.
 
-## Ordem Recomendada de Importação
+## Recommended import order
 
-1. **Primeiro**: Importar gêneros (se ainda não foram importados)
-2. **Segundo**: Importar atores (se ainda não foram importados)
-3. **Terceiro**: Importar filmes
+1. Genres
+2. Actors
+3. Movies
 
-## Observações Importantes
+## Notes
 
-- O arquivo deve estar codificado em **UTF-8**
-- A primeira linha deve conter os cabeçalhos: `title,genre,release_date,actors,resume`
-- Use aspas duplas (`"`) para campos que contenham vírgulas (como lista de atores ou resumo)
-- Certifique-se de que os nomes de gêneros e atores correspondem exatamente aos cadastrados no banco
-- O comando mostra um resumo ao final com:
-  - Quantidade de filmes criados
-  - Quantidade de filmes ignorados
-  - Lista de erros encontrados
-
-## Exemplo de Uso
-
-```bash
-# Criar arquivo CSV
-cat > movies.csv << EOF
-title,genre,release_date,actors,resume
-O Poderoso Chefão,Crime,1972-03-24,"Marlon Brando, Al Pacino, James Caan","A história da família Corleone."
-Matrix,Ficção Científica,1999-03-31,"Keanu Reeves, Laurence Fishburne","Um programador descobre que a realidade é uma simulação."
-EOF
-
-# Importar
-python manage.py import_movies movies.csv
-```
+- The file must be **UTF-8** encoded.
+- Wrap fields that contain commas (actor lists, synopses) in double quotes (`"`).
+- At the end, the command prints a summary with the number of movies created and skipped, plus any errors.
