@@ -14,11 +14,11 @@ class MongoHandler(BaseHandler):
         self.collection = self.client[db_name][collection]
 
         try:
-            # Executar uma simples operação de verificação
-            self.client.admin.command('ping')  # Isso irá verificar se estamos conectados
-            print('Conexão com MongoDB estabelecida com sucesso!')
+            # Run a simple check operation
+            self.client.admin.command('ping')  # Verifies that we are connected
+            print('MongoDB connection established successfully!')
         except Exception as e:
-            print(f'Aviso: falha ao pingar o MongoDB na inicialização do handler: {e}')
+            print(f'Warning: failed to ping MongoDB while initializing the handler: {e}')
             raise
 
     def emit(self, record):

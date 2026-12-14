@@ -339,7 +339,7 @@ class TestActorImportService:
     def test_import_actors_valid_nationality_bra(self):
         # Arrange
         actor_bra = pd.DataFrame({
-            'name': ['João Silva'],
+            'name': ['John Smith'],
             'birthday': ['1990-01-01'],
             'nationality': ['BRA'],
         })

@@ -73,7 +73,7 @@ class TestGenreAPI(BaseAPITest):
 
         url = reverse('genre-create-list')
         response = self.client.post(url, data, format='json')
-        assert response.status_code == status.HTTP_403_FORBIDDEN, 'Esperado 403 para usuário sem permissão de acesso.'
+        assert response.status_code == status.HTTP_403_FORBIDDEN, 'Expected 403 for a user without access permission.'
 
     def test_create_genre_user_not_authenticated(self, genre_data):
         self.client.logout()
@@ -81,7 +81,7 @@ class TestGenreAPI(BaseAPITest):
         url = reverse('genre-create-list')
 
         response = self.client.post(url, data, format='json')
-        assert response.status_code == status.HTTP_401_UNAUTHORIZED, f'Esperado 401 para usuário não autenticado, retornou {response.status_code}'
+        assert response.status_code == status.HTTP_401_UNAUTHORIZED, f'Expected 401 for an unauthenticated user, got {response.status_code}'
 
     def test_list_genres(self, existing_genre):
         self.give_permissions(model=Genre)
@@ -96,14 +96,14 @@ class TestGenreAPI(BaseAPITest):
     def test_list_genres_without_permissions(self, existing_genre):
         url = reverse('genre-create-list')
         response = self.client.get(url, format='json')
-        assert response.status_code == status.HTTP_403_FORBIDDEN, 'Esperado 403 para usuário sem permissão de acesso.'
+        assert response.status_code == status.HTTP_403_FORBIDDEN, 'Expected 403 for a user without access permission.'
 
     def test_list_genres_user_not_authenticated(self, existing_genre):
         self.client.logout()
         url = reverse('genre-create-list')
 
         response = self.client.get(url, format='json')
-        assert response.status_code == status.HTTP_401_UNAUTHORIZED, f'Esperado 401 para usuário não autenticado, retornou {response.status_code}'
+        assert response.status_code == status.HTTP_401_UNAUTHORIZED, f'Expected 401 for an unauthenticated user, got {response.status_code}'
 
     def test_retrieve_genre(self, existing_genre):
         self.give_permissions(model=Genre)
@@ -123,14 +123,14 @@ class TestGenreAPI(BaseAPITest):
     def test_retrieve_genre_without_permissions(self, existing_genre):
         url = reverse('genre-detail-view', kwargs={'pk': existing_genre.pk})
         response = self.client.get(url, format='json')
-        assert response.status_code == status.HTTP_403_FORBIDDEN, 'Esperado 403 para usuário sem permissão de acesso.'
+        assert response.status_code == status.HTTP_403_FORBIDDEN, 'Expected 403 for a user without access permission.'
 
     def test_retrieve_genre_user_not_authenticated(self, existing_genre):
         self.client.logout()
         url = reverse('genre-detail-view', kwargs={'pk': existing_genre.pk})
 
         response = self.client.get(url, format='json')
-        assert response.status_code == status.HTTP_401_UNAUTHORIZED, f'Esperado 401 para usuário não autenticado, retornou {response.status_code}'
+        assert response.status_code == status.HTTP_401_UNAUTHORIZED, f'Expected 401 for an unauthenticated user, got {response.status_code}'
 
     def test_update_genre(self, existing_genre):
         self.give_permissions(model=Genre)
@@ -159,7 +159,7 @@ class TestGenreAPI(BaseAPITest):
         url = reverse('genre-detail-view', kwargs={'pk': existing_genre.pk})
 
         response = self.client.put(url, updated_data, format='json')
-        assert response.status_code == status.HTTP_403_FORBIDDEN, 'Esperado 403 para usuário sem permissão de acesso.'
+        assert response.status_code == status.HTTP_403_FORBIDDEN, 'Expected 403 for a user without access permission.'
 
     def test_update_genre_user_not_authenticated(self, existing_genre):
         self.client.logout()
@@ -167,7 +167,7 @@ class TestGenreAPI(BaseAPITest):
         url = reverse('genre-detail-view', kwargs={'pk': existing_genre.pk})
 
         response = self.client.put(url, updated_data, format='json')
-        assert response.status_code == status.HTTP_401_UNAUTHORIZED, f'Esperado 401 para usuário não autenticado, retornou {response.status_code}'
+        assert response.status_code == status.HTTP_401_UNAUTHORIZED, f'Expected 401 for an unauthenticated user, got {response.status_code}'
 
     def test_delete_genre(self, existing_genre):
         self.give_permissions(model=Genre)
@@ -187,7 +187,7 @@ class TestGenreAPI(BaseAPITest):
     def test_delete_genre_without_permissions(self, existing_genre):
         url = reverse('genre-detail-view', kwargs={'pk': existing_genre.pk})
         response = self.client.delete(url, format='json')
-        assert response.status_code == status.HTTP_403_FORBIDDEN, 'Esperado 403 para usuário sem permissão de acesso.'
+        assert response.status_code == status.HTTP_403_FORBIDDEN, 'Expected 403 for a user without access permission.'
 
     def test_delete_genre_user_not_authenticated(self, existing_genre):
         self.client.logout()
@@ -195,8 +195,8 @@ class TestGenreAPI(BaseAPITest):
 
         response = self.client.delete(url, format='json')
         assert response.status_code == status.HTTP_401_UNAUTHORIZED, (
-            f'Esperado 401 para usuário não autenticado, \
-            retornou {response.status_code}'
+            f'Expected 401 for an unauthenticated user, \
+            got {response.status_code}'
         )
 
 
@@ -211,7 +211,7 @@ class TestGenreBulkCreateAPI(BaseAPITest):
     def test_bulk_create_genres_success(self):
         self.give_permissions(model=Genre)
 
-        data = {'genres': ['Ação', 'Comédia', 'Drama', 'Terror', 'Suspense']}
+        data = {'genres': ['Action', 'Comedy', 'Drama', 'Horror', 'Thriller']}
         url = reverse('genre-bulk-create')
 
         initial_count = Genre.objects.count()
@@ -227,10 +227,10 @@ class TestGenreBulkCreateAPI(BaseAPITest):
     def test_bulk_create_genres_skip_existing(self):
         self.give_permissions(model=Genre)
 
-        GenreFactory(name='Ação')
-        GenreFactory(name='Comédia')
+        GenreFactory(name='Action')
+        GenreFactory(name='Comedy')
 
-        data = {'genres': ['Ação', 'Comédia', 'Drama', 'Terror']}
+        data = {'genres': ['Action', 'Comedy', 'Drama', 'Horror']}
         url = reverse('genre-bulk-create')
 
         initial_count = Genre.objects.count()
@@ -241,18 +241,18 @@ class TestGenreBulkCreateAPI(BaseAPITest):
         assert response.data['skipped'] == self.EXPECTED_SKIPPED_TWO
         assert len(response.data['created_genres']) == self.EXPECTED_CREATED_TWO
         assert len(response.data['skipped_genres']) == self.EXPECTED_SKIPPED_TWO
-        assert 'Ação' in response.data['skipped_genres']
-        assert 'Comédia' in response.data['skipped_genres']
+        assert 'Action' in response.data['skipped_genres']
+        assert 'Comedy' in response.data['skipped_genres']
         assert Genre.objects.count() == initial_count + self.EXPECTED_CREATED_TWO
 
     def test_bulk_create_genres_all_existing(self):
         self.give_permissions(model=Genre)
 
-        GenreFactory(name='Ação')
-        GenreFactory(name='Comédia')
+        GenreFactory(name='Action')
+        GenreFactory(name='Comedy')
         GenreFactory(name='Drama')
 
-        data = {'genres': ['Ação', 'Comédia', 'Drama']}
+        data = {'genres': ['Action', 'Comedy', 'Drama']}
         url = reverse('genre-bulk-create')
 
         initial_count = Genre.objects.count()
@@ -269,9 +269,9 @@ class TestGenreBulkCreateAPI(BaseAPITest):
         EXPECTED_SKIPPED = 1
         self.give_permissions(model=Genre)
 
-        GenreFactory(name='ação')
+        GenreFactory(name='action')
 
-        data = {'genres': ['Ação', 'COMÉDIA', 'drama']}
+        data = {'genres': ['Action', 'COMEDY', 'drama']}
         url = reverse('genre-bulk-create')
 
         initial_count = Genre.objects.count()
@@ -282,13 +282,13 @@ class TestGenreBulkCreateAPI(BaseAPITest):
         assert response.status_code == status.HTTP_201_CREATED
         assert response.data['created'] == genres_created.count()
         assert response.data['skipped'] == EXPECTED_SKIPPED
-        assert 'Ação' in response.data['skipped_genres']
+        assert 'Action' in response.data['skipped_genres']
         assert Genre.objects.count() == initial_count + genres_created.count()
 
     def test_bulk_create_genres_remove_duplicates_in_list(self):
         self.give_permissions(model=Genre)
 
-        data = {'genres': ['Ação', 'ação', 'AÇÃO', 'Comédia', 'comédia']}
+        data = {'genres': ['Action', 'action', 'ACTION', 'Comedy', 'comedy']}
         url = reverse('genre-bulk-create')
 
         initial_count = Genre.objects.count()
@@ -314,7 +314,7 @@ class TestGenreBulkCreateAPI(BaseAPITest):
     def test_bulk_create_genres_invalid_numeric_name(self):
         self.give_permissions(model=Genre)
 
-        data = {'genres': ['Ação', '12345', 'Comédia']}
+        data = {'genres': ['Action', '12345', 'Comedy']}
         url = reverse('genre-bulk-create')
 
         response = self.client.post(url, data, format='json')
@@ -323,7 +323,7 @@ class TestGenreBulkCreateAPI(BaseAPITest):
         assert 'genres' in response.data
 
     def test_bulk_create_genres_without_permissions(self):
-        data = {'genres': ['Ação', 'Comédia']}
+        data = {'genres': ['Action', 'Comedy']}
         url = reverse('genre-bulk-create')
 
         response = self.client.post(url, data, format='json')
@@ -331,7 +331,7 @@ class TestGenreBulkCreateAPI(BaseAPITest):
 
     def test_bulk_create_genres_user_not_authenticated(self):
         self.client.logout()
-        data = {'genres': ['Ação', 'Comédia']}
+        data = {'genres': ['Action', 'Comedy']}
         url = reverse('genre-bulk-create')
 
         response = self.client.post(url, data, format='json')
@@ -340,9 +340,9 @@ class TestGenreBulkCreateAPI(BaseAPITest):
     def test_bulk_create_genres_response_structure(self):
         self.give_permissions(model=Genre)
 
-        GenreFactory(name='Ação')
+        GenreFactory(name='Action')
 
-        data = {'genres': ['Ação', 'Comédia', 'Drama']}
+        data = {'genres': ['Action', 'Comedy', 'Drama']}
         url = reverse('genre-bulk-create')
 
         response = self.client.post(url, data, format='json')

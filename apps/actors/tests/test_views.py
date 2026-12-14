@@ -44,13 +44,13 @@ class TestActorAPI(BaseAPITest):
     def test_list_actors_without_permissions(self):
         url = reverse('actor-create-list')
         response = self.client.get(url)
-        assert response.status_code == status.HTTP_403_FORBIDDEN, 'Esperado 403 para usuário sem permissão de acesso.'
+        assert response.status_code == status.HTTP_403_FORBIDDEN, 'Expected 403 for a user without access permission.'
 
     def test_list_actors_user_not_authenticated(self):
         self.client.logout()
         url = reverse('actor-create-list')
         response = self.client.get(url)
-        assert response.status_code == status.HTTP_401_UNAUTHORIZED, f'Esperado 401 para usuário não autenticado, retornou {response.status_code}'
+        assert response.status_code == status.HTTP_401_UNAUTHORIZED, f'Expected 401 for an unauthenticated user, got {response.status_code}'
 
     def test_create_actor_success(self, actor_data):
         self.give_permissions(model=Actor)

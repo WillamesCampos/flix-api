@@ -3,7 +3,7 @@ from django.db import models
 from apps.core.models import BaseModel
 
 NATIONALITY_CHOICES = (
-    # (valor armazenado, valor exibido)
+    # (stored value, display value)
     ('USA', 'United States of America'),
     ('BRA', 'Brazil'),
 )

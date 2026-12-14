@@ -5,12 +5,12 @@ from app.settings import logger
 
 def log_request(func):
     """
-    Decorator para logar requisições em views do DRF.
+    Decorator that logs requests handled by DRF views.
 
-    Captura informações da requisição (user, path, method, content_type)
-    e registra no logger antes de executar o método.
+    Captures request details (user, path, method, content_type) and logs
+    them before running the view method.
 
-    Uso:
+    Usage:
         @log_request
         def list(self, request, *args, **kwargs):
             return super().list(request, *args, **kwargs)
